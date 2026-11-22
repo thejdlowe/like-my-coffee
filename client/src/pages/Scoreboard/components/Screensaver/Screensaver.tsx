@@ -17,7 +17,7 @@ export const Screensaver = () => {
 					marginLeft: "auto",
 					marginRight: "auto",
 				}}
-				src={logo}
+				src={`media/${logo}`}
 			/>,
 		);
 
@@ -44,7 +44,7 @@ export const Screensaver = () => {
 								marginLeft: "auto",
 								marginRight: "auto",
 							}}
-							src={el}
+							src={`media/${el}`}
 						/>
 					))}
 				</Carousel>,
