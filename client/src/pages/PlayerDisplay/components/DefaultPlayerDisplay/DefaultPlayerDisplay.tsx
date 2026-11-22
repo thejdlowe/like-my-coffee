@@ -12,7 +12,7 @@ export const DefaultPlayerDisplay = () => {
 					marginLeft: "auto",
 					marginRight: "auto",
 				}}
-				src={`../${logo}`}
+				src={`../media/${logo}`}
 			/>
 		</center>
 	);
