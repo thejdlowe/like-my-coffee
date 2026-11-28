@@ -1,3 +1,4 @@
+import Realistic from "react-canvas-confetti/dist/presets/realistic";
 import { Stack, Typography } from "@mui/material";
 import { useParams } from "react-router";
 import { useAppContext } from "../../helpers/context";
@@ -18,7 +19,7 @@ export const PlayerDisplay = () => {
 	const index = parseInt(id);
 	const player = players[index];
 	if (!player) return <DefaultPlayerDisplay />;
-	const { displayName, score, pronouns } = player;
+	const { displayName, score, pronouns, isWinner } = player;
 	const buzzedIn = index === currentPlayerBuzzedIn;
 	const colors = [
 		playerColors.PLAYER_ONE,
@@ -42,6 +43,7 @@ export const PlayerDisplay = () => {
 				<Typography sx={{ fontSize: "10vh" }}>{pronouns}</Typography>
 				<Typography sx={{ fontSize: "30vh" }}>{score}</Typography>
 			</center>
+			{isWinner && <Realistic autorun={{ speed: 0.3 }} />}
 		</Stack>
 	);
 };
