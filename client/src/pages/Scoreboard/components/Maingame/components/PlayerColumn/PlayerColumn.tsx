@@ -1,3 +1,4 @@
+import Realistic from "react-canvas-confetti/dist/presets/realistic";
 import { Stack, Typography } from "@mui/material";
 export const PlayerColumn = ({
 	displayName,
@@ -5,12 +6,14 @@ export const PlayerColumn = ({
 	buzzedIn,
 	color,
 	pronouns,
+	isWinner,
 }: {
 	displayName: string;
 	currentScore: number;
 	buzzedIn: boolean;
 	color: string;
 	pronouns: string;
+	isWinner: boolean;
 }) => {
 	return (
 		<Stack

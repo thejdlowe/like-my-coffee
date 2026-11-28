@@ -1,12 +1,15 @@
+import Realistic from "react-canvas-confetti/dist/presets/realistic";
 import { Stack, Typography } from "@mui/material";
 export const MinigamePlayerColumn = ({
 	displayName,
 	currentScore,
 	pronouns,
+	isWinner,
 }: {
 	displayName: string;
 	currentScore: number;
 	pronouns: string;
+	isWinner: boolean;
 }) => {
 	return (
 		<Stack
@@ -29,6 +32,7 @@ export const MinigamePlayerColumn = ({
 			>
 				{currentScore}
 			</Typography>
+			{isWinner && <Realistic autorun={{ speed: 0.3 }} />}
 		</Stack>
 	);
 };

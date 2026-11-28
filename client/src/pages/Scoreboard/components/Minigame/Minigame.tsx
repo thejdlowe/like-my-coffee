@@ -17,16 +17,19 @@ export const Minigame = () => {
 					displayName={players[0].displayName}
 					currentScore={players[0].score}
 					pronouns={players[0].pronouns}
+					isWinner={players[0].isWinner}
 				/>
 				<MinigamePlayerColumn
 					displayName={players[1].displayName}
 					currentScore={players[1].score}
 					pronouns={players[1].pronouns}
+					isWinner={players[1].isWinner}
 				/>
 				<MinigamePlayerColumn
 					displayName={players[2].displayName}
 					currentScore={players[2].score}
 					pronouns={players[2].pronouns}
+					isWinner={players[2].isWinner}
 				/>
 			</Stack>
 			<Box sx={{ height: "10vh", position: "relative" }}>

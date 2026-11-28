@@ -36,6 +36,7 @@ export const Maingame = () => {
 					buzzedIn={currentPlayerBuzzedIn === 0}
 					color={playerColors.PLAYER_ONE}
 					pronouns={players[0].pronouns}
+					isWinner={players[0].isWinner}
 				/>
 				<PlayerColumn
 					displayName={players[1].displayName}
@@ -43,6 +44,7 @@ export const Maingame = () => {
 					buzzedIn={currentPlayerBuzzedIn === 1}
 					color={playerColors.PLAYER_TWO}
 					pronouns={players[1].pronouns}
+					isWinner={players[1].isWinner}
 				/>
 				<PlayerColumn
 					displayName={players[2].displayName}
@@ -50,6 +52,7 @@ export const Maingame = () => {
 					buzzedIn={currentPlayerBuzzedIn === 2}
 					color={playerColors.PLAYER_THREE}
 					pronouns={players[2].pronouns}
+					isWinner={players[2].isWinner}
 				/>
 			</Stack>
 			{hasStarted && (
