@@ -35,14 +35,14 @@ export const Scoreboard = () => {
 	else if (currentScreenState === scoreboardStates.PRE_ROUND)
 		return <PreMainGame />;
 	else if (currentScreenState === scoreboardStates.FORCED_IMAGE_1)
-		return <ForcedImageScreen image="image1" />;
+		return <ForcedImageScreen image="Hockey.png" />;
 	else if (currentScreenState === scoreboardStates.FORCED_IMAGE_2)
-		return <ForcedImageScreen image="image2" />;
+		return <ForcedImageScreen image="Lumberjacks.png" />;
 	else if (currentScreenState === scoreboardStates.FORCED_IMAGE_3)
-		return <ForcedImageScreen image="image3" />;
+		return <ForcedImageScreen image="Rock.png" />;
 	else if (currentScreenState === scoreboardStates.FORCED_IMAGE_4)
-		return <ForcedImageScreen image="image4" />;
+		return <ForcedImageScreen image="Roller Coaster.png" />;
 	else if (currentScreenState === scoreboardStates.FORCED_IMAGE_5)
-		return <ForcedImageScreen image="image5" />;
+		return <ForcedImageScreen image="Science.png" />;
 	else return <>invalid state?</>;
 };

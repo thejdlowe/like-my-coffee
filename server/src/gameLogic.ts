@@ -1,15 +1,8 @@
 import { show } from "./shows";
 import { FullStateType, scoreboardStates } from "../sharedCopy";
-import express, { Request, Response } from "express";
+import { Request, Response } from "express";
 import { WebSocketServer } from "ws";
 const { exec } = require("child_process");
-
-const whichControllerIsWhich = {
-	PLAYER_ONE: 0,
-	PLAYER_TWO: 1,
-	PLAYER_THREE: 3,
-	HOST: 2,
-};
 
 const currentState: FullStateType = {
 	currentTimerValue: -1,
@@ -55,25 +48,9 @@ const getStatusFromPicos = () => {
 	broadcastToPicos({ type: "status" });
 };
 
-const changeLightStatus = async (status: boolean) => {
-	try {
-		await fetch(`http://localhost:8080/${status}`);
-	} catch (e) {}
-};
-
 export const startGameLogic = (io: any, app: any, wss: WebSocketServer) => {
-	//const maxTimeRemaining = 60 * 12; //10;	//Ten minutes
 	let currentMaxTimeRemaining = 0;
 	let timerRef: any = undefined;
-
-	const handleBuzzer = (buttonData: any) => {
-		if (currentState.currentPlayerBuzzedIn === -1) {
-			currentState.currentPlayerBuzzedIn = buttonData.whichController;
-			io.emit("state", currentState);
-			//changeLightStatus(false);
-			setLights(false);
-		}
-	};
 
 	wss.on("connection", (ws) => {
 		console.log("Controller connected via WebSocket");
@@ -177,7 +154,6 @@ export const startGameLogic = (io: any, app: any, wss: WebSocketServer) => {
 			io.emit("demoSound", sound);
 		});
 		socket.on("setAllLights", (lightStatus: boolean) => {
-			//changeLightStatus(lightStatus);
 			setLights(lightStatus);
 		});
 		socket.on("resetActive", () => {
@@ -210,24 +186,15 @@ export const startGameLogic = (io: any, app: any, wss: WebSocketServer) => {
 				scoreChangeValue: number;
 				index: number;
 			}) => {
-				// console.log(
-				// 	currentState.fullShowData.rounds[currentState.currentRoundIndex],
-				// 	index
-				// );
 				currentState.fullShowData.rounds[
 					currentState.currentRoundIndex
 				].players[index].score += scoreChangeValue;
 				currentState.currentPlayerBuzzedIn = -1;
-				//changeLightStatus(true);
 				setLights(true);
 				io.emit("state", currentState);
 			},
 		);
 		socket.on("winnerChange", ({ playerIndex }: { playerIndex: number }) => {
-			// console.log(
-			// 	currentState.fullShowData.rounds[currentState.currentRoundIndex],
-			// 	playerIndex
-			// );
 			const state =
 				!currentState.fullShowData.rounds[currentState.currentRoundIndex]
 					.players[playerIndex].isWinner;
@@ -289,7 +256,6 @@ export const startGameLogic = (io: any, app: any, wss: WebSocketServer) => {
 			console.log("Device restarting...");
 			res.json({ message: "Updated" });
 		});
-		//console.log(jsonData);
 	});
 
 	app.get("/forceshutdownawwwman", (req: Request, res: Response) => {
@@ -301,7 +267,6 @@ export const startGameLogic = (io: any, app: any, wss: WebSocketServer) => {
 			console.log("Device shutting down...");
 			res.json({ message: "Updated" });
 		});
-		//console.log(jsonData);
 	});
 
 	app.get("/updateControllerStatuses", (req: Request, res: Response) => {
@@ -309,89 +274,7 @@ export const startGameLogic = (io: any, app: any, wss: WebSocketServer) => {
 		res.json({ message: "Updated" });
 	});
 
-	// app.post("/setupbluetooth", (req: Request, res: Response) => {
-	// 	const jsonData: any = req.body;
-
-	// 	const { macs } = jsonData;
-	// 	macs.forEach((mac: string) => {
-	// 		currentState.bluetoothControllers[mac] = {
-	// 			status: "disconnected",
-	// 			battery: "",
-	// 			temperature: "",
-	// 			color: "unknown",
-	// 			lastUpdated: "N/A",
-	// 		};
-	// 	});
-	// 	//console.log(jsonData);
-	// 	res.json({ message: "Updated" });
-	// });
-
-	// app.post("/bluetooth", (req: Request, res: Response) => {
-	// 	const jsonData: any = req.body;
-
-	// 	const { mac, status, battery } = jsonData;
-	// 	console.log(mac, status, battery);
-	// 	if (currentState.bluetoothControllers[mac]) {
-	// 		currentState.bluetoothControllers[mac].status = status;
-	// 		currentState.bluetoothControllers[mac].battery = battery;
-	// 	}
-	// 	//console.log(jsonData);
-	// 	res.json({ message: "Updated" });
-	// });
-
-	// app.post("/buzz/:controllerId", (req: Request, res: Response) => {
-	// 	const jsonData: any = req.body;
-	// 	const { batteryLevel, temperature, mac } = jsonData;
-	// 	console.log(batteryLevel, temperature, mac);
-	// 	console.log(`Request sent to buzz ${req.params.controllerId}`);
-	// 	if (currentState.bluetoothControllers[mac]) {
-	// 		currentState.bluetoothControllers[mac].battery = batteryLevel;
-	// 		currentState.bluetoothControllers[mac].temperature = temperature;
-	// 	}
-	// 	if (currentState.currentPlayerBuzzedIn === -1) {
-	// 		//changeLightStatus(false);
-	// 		setLights(false);
-	// 		const whichController = req.params.controllerId;
-	// 		if (whichController) {
-	// 			const ID = parseInt(whichController);
-	// 			if (!isNaN(ID) && ID >= 0 && ID <= 2) {
-	// 				currentState.currentPlayerBuzzedIn = ID;
-	// 				currentState.controllerStatuses[ID].battery =
-	// 					parseFloat(batteryLevel);
-	// 				currentState.controllerStatuses[ID].temperature =
-	// 					parseFloat(temperature);
-	// 				/*if (req.params.powerPercentage) {
-	// 						currentState.controllerStatuses[ID].powerPercentage = parseFloat(
-	// 							req.params.powerPercentage
-	// 						);
-	// 					}*/
-	// 				io.emit("state", currentState);
-	// 			}
-	// 		}
-	// 	}
-
-	// 	res.send(`Request sent to buzz ${req.params.controllerId}`);
-	// });
-
-	// app.get("/buzz/:controllerId", (req: Request, res: Response) => {
-	// 	console.log(`Request sent to buzz ${req.params.controllerId}`);
-	// 	if (currentState.currentPlayerBuzzedIn === -1) {
-	// 		const whichController = req.params.controllerId;
-	// 		if (whichController) {
-	// 			const ID = parseInt(whichController);
-	// 			if (!isNaN(ID) && ID >= 0 && ID <= 2) {
-	// 				currentState.currentPlayerBuzzedIn = ID;
-	// 				io.emit("state", currentState);
-	// 			}
-	// 		}
-	// 	}
-
-	// 	res.send(`Request sent to buzz ${req.params.controllerId}`);
-	// });
-
 	app.get("/status", (req: Request, res: Response) => {
 		res.json(currentState);
 	});
-
-	//initiateIRReceiver();
 };

@@ -33,4 +33,21 @@ export const minigames = {
 			"We've asked children of comedians to give us their favorite words, and the players come up with a Like My Coffee joke using it.",
 		example: "Tree, Tickle, iPad",
 	},
+	novel: {
+		name: "Erotic Novel",
+		description:
+			"I have some erotic novel covers I made, and the players will pitch the title to this cover.",
+		example: "",
+	},
+	props: {
+		name: "Sex Toys",
+		description:
+			"I have here some sex toys, and players will need to pitch new names for them.",
+		example: "",
+	},
+	hate: {
+		name: "Hate My Coffee",
+		description: `We will ask you for things that you hate, and the players will need to come up with "I HATE my lovers" jokes.`,
+		example: "I hate my lovers like I hate my coffee: bitter.",
+	},
 };
